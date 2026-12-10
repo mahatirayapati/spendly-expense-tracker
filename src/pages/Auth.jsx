@@ -1,6 +1,6 @@
 import {useState} from "react";
 import "./Auth.css";
-function Auth(){
+function Auth({onAuthenticated,onBackToLanding}){
     const [isLogin,setIsLogin]=useState(true);
     return(
         <div className="auth-container">
@@ -35,10 +35,19 @@ function Auth(){
         )}
         <input type="email" placeholder="Email" />
         <input type="password" placeholder="Password" />
-        <button className="auth-submit">
+        <button className="auth-submit"
+        onClick={onAuthenticated}
+        >
             {isLogin?"Login":"Create Account"}
         </button>
-         <a href="landing.jsx" id="back-to-landing">Back to Landing</a>
+         <a 
+         href="landing.jsx" 
+         id="back-to-landing"
+         onClick={(e)=>{
+            e.preventDefault();
+            onBackToLanding();
+         }}>
+            Back to Landing</a>
             </div>
            
         </div>
