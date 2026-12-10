@@ -2,6 +2,7 @@
 import "./Dashboard.css";
 import SummaryCards from "../components/SummaryCards";
 import ExpenseOverview from "../components/ExpenseOverview";
+import SpendingGraph from "../components/SpendingGraph";
 function Dashboard() {
   return (
     <div className="dashboard-container">
@@ -50,7 +51,7 @@ function Dashboard() {
 
           <ExpenseOverview />
 
-          <div className="graph"></div>
+          <SpendingGraph />
 
           <div className="recentTransactions"></div>
 
