@@ -1,6 +1,7 @@
 
 import "./Dashboard.css";
 import SummaryCards from "../components/SummaryCards";
+import ExpenseOverview from "../components/ExpenseOverview";
 function Dashboard() {
   return (
     <div className="dashboard-container">
@@ -47,7 +48,7 @@ function Dashboard() {
 
           <SummaryCards />
 
-          <div className="expenseOverview"></div>
+          <ExpenseOverview />
 
           <div className="graph"></div>
 

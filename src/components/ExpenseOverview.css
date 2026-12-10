@@ -1,0 +1,22 @@
+
+/* Expense Overview */
+.expense-overview {
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(205, 187, 255, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(109, 40, 217, 0.06);
+  margin-bottom: 30px;
+}
+
+.expense-overview h2 {
+  color: #2d1b55;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.expense-overview p {
+  color: #8479a3;
+  font-size: 14px;
+}
