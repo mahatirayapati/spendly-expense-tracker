@@ -1,6 +1,6 @@
 
 import "./Dashboard.css";
-
+import SummaryCards from "../components/SummaryCards";
 function Dashboard() {
   return (
     <div className="dashboard-container">
@@ -44,6 +44,8 @@ function Dashboard() {
 
         {/* Dashboard Content */}
         <div className="dashboard-content">
+
+          <SummaryCards />
 
           <div className="expenseOverview"></div>
 
