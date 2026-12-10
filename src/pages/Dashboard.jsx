@@ -11,46 +11,51 @@ function Dashboard() {
 
         <nav>
           <a className="active">Dashboard</a>
-          <a >Transactions</a>
-          <a >Add Expense</a>
-          <a >Analytics</a>
-          <a >Settings</a>
+          <a>Transactions</a>
+          <a>Add Expense</a>
+          <a>Analytics</a>
+          <a>Settings</a>
         </nav>
       </aside>
 
       {/* Main Content */}
       <main className="dashboard-main">
 
+        {/* Header */}
         <header className="dashboard-header">
-          <div>
-            <p>Welcome back, User!</p>
+          <div className="header-welcome">
+            <h1>Good Evening! 👋</h1>
+            <p>
+              Here's what's happening with your finances today.
+            </p>
           </div>
 
-         <div className="income">
-          25,000/-
-         </div>
-         <div className="Expense">
-          25,000/-
-         </div>
-         <div className="Balance">
-          25,000/-
-         </div>
+          <div className="header-actions">
+            <button className="add-transaction-btn">
+              + Add Transaction
+            </button>
+
+            <div className="user-profile">
+              <div className="profile-avatar">U</div>
+              <span>User</span>
+            </div>
+          </div>
         </header>
+
+        {/* Dashboard Content */}
+        <div className="dashboard-content">
+
+          <div className="expenseOverview"></div>
+
+          <div className="graph"></div>
+
+          <div className="recentTransactions"></div>
+
+          <div className="smarttips"></div>
+
+        </div>
+
       </main>
-   <div className="dashboard-content">
-     <div className="expenseOverview">
-
-     </div>
-     <div className="graph">
-
-     </div>
-     <div className="recentTransactions">
-
-     </div>
-     <div className="smarttips">
-
-     </div>
-     </div>
     </div>
   );
 }

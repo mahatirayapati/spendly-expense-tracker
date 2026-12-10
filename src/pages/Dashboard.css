@@ -1,4 +1,6 @@
 
+/* Overall Dashboard */
+
 .dashboard-container {
   min-height: 100vh;
   display: flex;
@@ -15,10 +17,13 @@
 
 .dashboard-sidebar {
   width: 250px;
+  min-width: 250px;
   min-height: 100vh;
   padding: 35px 22px;
   background: rgba(255, 255, 255, 0.85);
   border-right: 1px solid rgba(205, 187, 255, 0.5);
+  display: flex;
+  flex-direction: column;
 }
 
 .dashboard-sidebar h2 {
@@ -26,6 +31,7 @@
   font-size: 28px;
   font-weight: 800;
   margin-bottom: 45px;
+  letter-spacing: -1px;
 }
 
 .dashboard-sidebar nav {
@@ -35,13 +41,16 @@
 }
 
 .dashboard-sidebar nav a {
+  display: flex;
+  align-items: center;
   padding: 13px 16px;
   border-radius: 12px;
   color: #8479a3;
   font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .dashboard-sidebar nav a:hover,
@@ -54,8 +63,13 @@
 
 .dashboard-main {
   flex: 1;
+  min-width: 0;
   padding: 40px;
+  display: flex;
+  flex-direction: column;
 }
+
+/* Header */
 
 .dashboard-header {
   display: flex;
@@ -64,16 +78,25 @@
   margin-bottom: 35px;
 }
 
-.dashboard-header h1 {
+.header-welcome h1 {
   color: #2d1b55;
   font-size: 30px;
+  font-weight: 800;
   margin-bottom: 8px;
 }
 
-.dashboard-header p {
+.header-welcome p {
   color: #8479a3;
   font-size: 14px;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Add Transaction Button */
 
 .add-transaction-btn {
   padding: 13px 20px;
@@ -90,4 +113,27 @@
 .add-transaction-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(109, 40, 217, 0.25);
+}
+
+/* User Profile */
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2d1b55;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ddff;
+  color: #6d28d9;
+  font-weight: 800;
 }
