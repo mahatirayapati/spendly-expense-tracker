@@ -5,7 +5,11 @@ import ExpenseOverview from "../components/ExpenseOverview";
 import SpendingGraph from "../components/SpendingGraph";
 import RecentTransactions from "../components/RecentTransactions";  
 import SmartTips from "../components/SmartTips";
+import { useState } from "react";
+import AddTransaction from "../components/AddTransaction";
 function Dashboard() {
+  const [showTransaction, setShowTransaction] = useState(false);
+
   return (
     <div className="dashboard-container">
 
@@ -35,8 +39,9 @@ function Dashboard() {
           </div>
 
           <div className="header-actions">
-            <button className="add-transaction-btn">
-              + Add Transaction
+            <button className="add-transaction-btn"
+            onClick={()=>setShowTransaction(true)}>
+              Add Transaction
             </button>
 
             <div className="user-profile">
@@ -45,7 +50,9 @@ function Dashboard() {
             </div>
           </div>
         </header>
-
+     {showTransaction && (
+      <AddTransaction onClose={() => setShowTransaction(false)} />
+     )} 
         {/* Dashboard Content */}
         <div className="dashboard-content">
 
