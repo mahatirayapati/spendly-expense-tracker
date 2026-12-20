@@ -96,3 +96,14 @@
   background: #8065d8;
   color: white;
 }
+.empty-transactions {
+  text-align: center;
+  padding: 35px 15px;
+  color: #8479a3;
+  font-size: 15px;
+}
+.expense-chart {
+  width: 100%;
+  height: 300px;
+  margin-top: 20px;
+}

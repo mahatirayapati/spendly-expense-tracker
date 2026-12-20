@@ -1,23 +1,36 @@
+
 import "./SummaryCards.css";
-function SummaryCards() {
+
+function SummaryCards({ transactions }) {
+
+  const totalIncome = transactions
+    .filter((transaction) => transaction.type === "income")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+
+  const totalExpenses = transactions
+    .filter((transaction) => transaction.type === "expense")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+
+  const balance = totalIncome - totalExpenses;
+
   return (
     <div className="summary-cards">
 
       <div className="summary-card income-card">
         <p>Total Income</p>
-        <h2>₹25,000</h2>
-        <span>This month</span>
+        <h2>₹{totalIncome.toLocaleString("en-IN")}</h2>
+        <span>Total income</span>
       </div>
 
       <div className="summary-card expense-card">
         <p>Total Expenses</p>
-        <h2>₹12,500</h2>
-        <span>This month</span>
+        <h2>₹{totalExpenses.toLocaleString("en-IN")}</h2>
+        <span>Total expenses</span>
       </div>
 
       <div className="summary-card balance-card">
         <p>Available Balance</p>
-        <h2>₹12,500</h2>
+        <h2>₹{balance.toLocaleString("en-IN")}</h2>
         <span>Remaining balance</span>
       </div>
 

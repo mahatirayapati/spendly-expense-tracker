@@ -56,14 +56,16 @@ const handleUpdateTransaction = (updatedTransaction) => {
     Transactions
   </button>
 
-  <button
-    onClick={() => {
-      setEditingTransaction(null);
-      setShowTransaction(true);
-    }}
-  >
-    Add Expense
-  </button>
+ <button
+  className={activePage === "Add Expense" ? "active" : ""}
+  onClick={() => {
+    setActivePage("Add Expense");
+    setEditingTransaction(null);
+    setShowTransaction(true);
+  }}
+>
+  Add Expense
+</button>
 
   <button
     className={activePage === "Analytics" ? "active" : ""}
@@ -103,7 +105,9 @@ const handleUpdateTransaction = (updatedTransaction) => {
      {showTransaction && (
       <AddTransaction onClose={() => {
         setEditingTransaction(null);
-        setShowTransaction(false)} }
+        setShowTransaction(false);
+        setActivePage("Dashboard");
+      } }
       onAddTransaction={handleAddTransaction}
       editingTransaction={editingTransaction}
 onUpdateTransaction={handleUpdateTransaction}/>
@@ -113,21 +117,26 @@ onUpdateTransaction={handleUpdateTransaction}/>
 
   {activePage === "Dashboard" && (
     <>
-      <SummaryCards />
-      <ExpenseOverview />
+      <SummaryCards transactions={transactions} />
+      <ExpenseOverview transactions={transactions} />
       <SpendingGraph />
       <RecentTransactions
         transactions={transactions}
         onDeleteTransaction={handleDeleteTransaction}
         onEditTransaction={handleEditTransaction}
+        onViewAll={() => setActivePage("Transactions")}
       />
       <SmartTips />
     </>
   )}
 
   {activePage === "Transactions" && (
-    <h2>Transactions Page</h2>
-  )}
+  <RecentTransactions
+    transactions={transactions}
+    onDeleteTransaction={handleDeleteTransaction}
+    onEditTransaction={handleEditTransaction}
+  />
+)}
 
   {activePage === "Analytics" && (
     <h2>Analytics Page</h2>

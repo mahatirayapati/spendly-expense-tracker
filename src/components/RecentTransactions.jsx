@@ -1,43 +1,50 @@
 
 import "./RecentTransactions.css";
 
-function RecentTransactions({ transactions ,onDeleteTransaction,onEditTransaction})  {
+function RecentTransactions({ transactions ,onDeleteTransaction,onEditTransaction,onViewAll})  {
   return (
     <div className="recent-transactions">
       <div className="section-heading">
         <h2>Recent Transactions</h2>
-        <span>View All</span>
+        <span onClick={onViewAll}>View All</span>
+      </div>
+{transactions.length === 0 ? (
+  <p className="empty-transactions">
+    No transactions yet. Add your first transaction!
+  </p>
+) : (
+  transactions.map((transaction) => (
+    <div className="transaction-item" key={transaction.id}>
+      <div>
+        <h3>{transaction.title}</h3>
+        <p>{transaction.category}</p>
       </div>
 
-      {transactions.map((transaction) => (
-        <div className="transaction-item" key={transaction.id}>
-          <div>
-            <h3>{transaction.title}</h3>
-            <p>{transaction.category}</p>
-          </div>
+      <span
+        className={`transaction-amount ${
+          transaction.type === "income" ? "income" : "expense"
+        }`}
+      >
+        {transaction.type === "income" ? "+ " : "- "}
+        ₹{transaction.amount.toLocaleString("en-IN")}
+      </span>
 
-          <span
-            className={`transaction-amount ${
-              transaction.type === "income" ? "income" : "expense"
-            }`}
-          >
-            {transaction.type === "income" ? "+ " : "- "}
-            ₹{transaction.amount.toLocaleString("en-IN")}
-          </span>
-          <button
-  className="delete-transaction-btn"
-  onClick={() => onDeleteTransaction(transaction.id)}
->
-  Delete
-</button>
-<button
-  className="edit-transaction-btn"
-  onClick={() => onEditTransaction(transaction)}
->
-  Edit
-</button>
-        </div>
-      ))}
+      <button
+        className="delete-transaction-btn"
+        onClick={() => onDeleteTransaction(transaction.id)}
+      >
+        Delete
+      </button>
+
+      <button
+        className="edit-transaction-btn"
+        onClick={() => onEditTransaction(transaction)}
+      >
+        Edit
+      </button>
+    </div>
+  ))
+)}
     </div>
   );
 }
