@@ -119,7 +119,7 @@ onUpdateTransaction={handleUpdateTransaction}/>
     <>
       <SummaryCards transactions={transactions} />
       <ExpenseOverview transactions={transactions} />
-      <SpendingGraph />
+      <SpendingGraph transactions={transactions} />
       <RecentTransactions
         transactions={transactions}
         onDeleteTransaction={handleDeleteTransaction}
