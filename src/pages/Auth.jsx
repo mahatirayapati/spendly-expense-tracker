@@ -1,6 +1,9 @@
 import {useState} from "react";
+import {useNavigate} from "react-router-dom";
 import "./Auth.css";
-function Auth({onAuthenticated,onBackToLanding}){
+
+function Auth(){
+    const navigate=useNavigate();
     const [isLogin,setIsLogin]=useState(true);
     return(
         <div className="auth-container">
@@ -36,16 +39,16 @@ function Auth({onAuthenticated,onBackToLanding}){
         <input type="email" placeholder="Email" />
         <input type="password" placeholder="Password" />
         <button className="auth-submit"
-        onClick={onAuthenticated}
+        onClick={()=>navigate("/dashboard")}
         >
             {isLogin?"Login":"Create Account"}
         </button>
          <a 
-         href="landing.jsx" 
+         href="/"
          id="back-to-landing"
          onClick={(e)=>{
             e.preventDefault();
-            onBackToLanding();
+            navigate("/");
          }}>
             Back to Landing</a>
             </div>

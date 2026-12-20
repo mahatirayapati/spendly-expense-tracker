@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   AnimatePresence,
@@ -977,13 +978,13 @@ function Footer() {
 }
 
 /* ---------- Landing (page root) ---------- */
-export default function Landing({ onGetStarted }) {
-  // Single entry point for every "Get Started" button.
-  // TODO: route to the authentication section once it exists.
+
+export default function Landing() {
+  const navigate = useNavigate();
+
   const handleGetStarted = useCallback(() => {
-    if (onGetStarted) onGetStarted();
-    else window.location.hash = 'get-started';
-  }, [onGetStarted]);
+    navigate("/auth");
+  }, [navigate]);
 
   return (
     <>
@@ -1000,6 +1001,7 @@ export default function Landing({ onGetStarted }) {
     </>
   );
 }
+
 
 /* ---------- Embedded styles ---------- */
 const STYLES = `

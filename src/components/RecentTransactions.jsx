@@ -1,7 +1,7 @@
 
 import "./RecentTransactions.css";
 
-function RecentTransactions() {
+function RecentTransactions({ transactions ,onDeleteTransaction,onEditTransaction})  {
   return (
     <div className="recent-transactions">
       <div className="section-heading">
@@ -9,45 +9,35 @@ function RecentTransactions() {
         <span>View All</span>
       </div>
 
-      <div className="transaction-item">
-        <div>
-          <h3>Grocery Shopping</h3>
-          <p>Food & Groceries</p>
-        </div>
-        <span className="transaction-amount expense">
-          - ₹2,500
-        </span>
-      </div>
+      {transactions.map((transaction) => (
+        <div className="transaction-item" key={transaction.id}>
+          <div>
+            <h3>{transaction.title}</h3>
+            <p>{transaction.category}</p>
+          </div>
 
-      <div className="transaction-item">
-        <div>
-          <h3>Monthly Salary</h3>
-          <p>Income</p>
+          <span
+            className={`transaction-amount ${
+              transaction.type === "income" ? "income" : "expense"
+            }`}
+          >
+            {transaction.type === "income" ? "+ " : "- "}
+            ₹{transaction.amount.toLocaleString("en-IN")}
+          </span>
+          <button
+  className="delete-transaction-btn"
+  onClick={() => onDeleteTransaction(transaction.id)}
+>
+  Delete
+</button>
+<button
+  className="edit-transaction-btn"
+  onClick={() => onEditTransaction(transaction)}
+>
+  Edit
+</button>
         </div>
-        <span className="transaction-amount income">
-          + ₹25,000
-        </span>
-      </div>
-
-      <div className="transaction-item">
-        <div>
-          <h3>Electricity Bill</h3>
-          <p>Utilities</p>
-        </div>
-        <span className="transaction-amount expense">
-          - ₹1,200
-        </span>
-      </div>
-
-      <div className="transaction-item">
-        <div>
-          <h3>Shopping</h3>
-          <p>Personal</p>
-        </div>
-        <span className="transaction-amount expense">
-          - ₹3,000
-        </span>
-      </div>
+      ))}
     </div>
   );
 }

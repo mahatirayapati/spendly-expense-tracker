@@ -1,26 +1,20 @@
-import {useState} from "react";
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Landing from "./pages/landing";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
-function App() {
-  const [currentPage, setCurrentPage] = useState("landing");
-  return(
-    <>
-    {currentPage==="landing" &&(
-      <Landing onGetStarted={()=>setCurrentPage("auth")}/>
-    )}
-    {currentPage==="auth" &&(
-      <Auth 
-      onAuthenticated={()=>setCurrentPage("dashboard")}
-      onBackToLanding={()=>setCurrentPage("landing")}
-      />
-    )}
-    {currentPage==="dashboard" &&(
-      <Dashboard />
-    )}
-    </>
-  )
-}
 
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/auth" element={<Auth />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
 export default App;

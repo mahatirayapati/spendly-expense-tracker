@@ -64,3 +64,35 @@
 .transaction-amount.income {
   color: #10b981;
 }
+.delete-transaction-btn {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #e05252;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-transaction-btn:hover {
+  background: #e05252;
+  color: white;
+}
+.edit-transaction-btn {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f0edff;
+  color: #8065d8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-transaction-btn:hover {
+  background: #8065d8;
+  color: white;
+}

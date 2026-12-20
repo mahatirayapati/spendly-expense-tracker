@@ -1,23 +1,33 @@
 import { useState } from "react";
 import "./AddTransaction.css";
 
-function AddTransaction({onClose}) {
-    const [title, setTitle] = useState("");
-const [amount, setAmount] = useState("");
-const [type, setType] = useState("expense");
-const [category, setCategory] = useState("Food & Groceries");
-const [date, setDate] = useState("");
+function AddTransaction({onClose, onAddTransaction, editingTransaction, onUpdateTransaction}) {
+   const [title, setTitle] = useState(editingTransaction?.title || "");
+const [amount, setAmount] = useState(editingTransaction?.amount || "");
+const [type, setType] = useState(editingTransaction?.type || "expense");
+const [category, setCategory] = useState(
+  editingTransaction?.category || "Food & Groceries"
+);
+const [date, setDate] = useState(editingTransaction?.date || "");
 const handleSubmit = (e) => {
     e.preventDefault();
-    const newTransaction = {
-        id:  Date.now(),
+
+    const transactionData = {
+        id: editingTransaction ? editingTransaction.id : Date.now(),
         title,
         amount: parseFloat(amount),
         type,
         category,
         date,
     };
-    console.log("New Transaction:", newTransaction);
+
+    if (editingTransaction) {
+        onUpdateTransaction(transactionData);
+    } else {
+        onAddTransaction(transactionData);
+    }
+
+    onClose();
 };
   return (
     <div className="add-transaction-overlay">

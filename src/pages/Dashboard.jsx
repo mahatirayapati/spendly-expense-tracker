@@ -8,8 +8,32 @@ import SmartTips from "../components/SmartTips";
 import { useState } from "react";
 import AddTransaction from "../components/AddTransaction";
 function Dashboard() {
+  const [activePage, setActivePage] = useState("Dashboard");
   const [showTransaction, setShowTransaction] = useState(false);
-
+const [transactions, setTransactions] = useState([]);
+const [editingTransaction, setEditingTransaction] = useState(null);
+const handleAddTransaction = (newTransaction) => {
+  setTransactions((prevTransactions) => 
+    [newTransaction, ...prevTransactions]);
+};
+const handleDeleteTransaction = (id) => {
+  setTransactions((prevTransactions) =>
+    prevTransactions.filter((transaction) => transaction.id !== id)
+  );
+}
+const handleEditTransaction = (transaction) => {
+  setEditingTransaction(transaction);
+  setShowTransaction(true);
+};
+const handleUpdateTransaction = (updatedTransaction) => {
+  setTransactions((prevTransactions) =>
+    prevTransactions.map((transaction) =>
+      transaction.id === updatedTransaction.id
+        ? updatedTransaction
+        : transaction
+    )
+  );
+};
   return (
     <div className="dashboard-container">
 
@@ -18,12 +42,43 @@ function Dashboard() {
         <h2>Spendly</h2>
 
         <nav>
-          <a className="active">Dashboard</a>
-          <a>Transactions</a>
-          <a>Add Expense</a>
-          <a>Analytics</a>
-          <a>Settings</a>
-        </nav>
+  <button
+    className={activePage === "Dashboard" ? "active" : ""}
+    onClick={() => setActivePage("Dashboard")}
+  >
+    Dashboard
+  </button>
+
+  <button
+    className={activePage === "Transactions" ? "active" : ""}
+    onClick={() => setActivePage("Transactions")}
+  >
+    Transactions
+  </button>
+
+  <button
+    onClick={() => {
+      setEditingTransaction(null);
+      setShowTransaction(true);
+    }}
+  >
+    Add Expense
+  </button>
+
+  <button
+    className={activePage === "Analytics" ? "active" : ""}
+    onClick={() => setActivePage("Analytics")}
+  >
+    Analytics
+  </button>
+
+  <button
+    className={activePage === "Settings" ? "active" : ""}
+    onClick={() => setActivePage("Settings")}
+  >
+    Settings
+  </button>
+</nav>
       </aside>
 
       {/* Main Content */}
@@ -38,35 +93,51 @@ function Dashboard() {
             </p>
           </div>
 
-          <div className="header-actions">
-            <button className="add-transaction-btn"
-            onClick={()=>setShowTransaction(true)}>
-              Add Transaction
-            </button>
-
-            <div className="user-profile">
-              <div className="profile-avatar">U</div>
-              <span>User</span>
-            </div>
-          </div>
+         <div className="header-actions">
+  <div className="user-profile">
+    <div className="profile-avatar">U</div>
+    <span>User</span>
+  </div>
+</div>
         </header>
      {showTransaction && (
-      <AddTransaction onClose={() => setShowTransaction(false)} />
+      <AddTransaction onClose={() => {
+        setEditingTransaction(null);
+        setShowTransaction(false)} }
+      onAddTransaction={handleAddTransaction}
+      editingTransaction={editingTransaction}
+onUpdateTransaction={handleUpdateTransaction}/>
      )} 
         {/* Dashboard Content */}
-        <div className="dashboard-content">
+      <div className="dashboard-content">
 
-          <SummaryCards />
+  {activePage === "Dashboard" && (
+    <>
+      <SummaryCards />
+      <ExpenseOverview />
+      <SpendingGraph />
+      <RecentTransactions
+        transactions={transactions}
+        onDeleteTransaction={handleDeleteTransaction}
+        onEditTransaction={handleEditTransaction}
+      />
+      <SmartTips />
+    </>
+  )}
 
-          <ExpenseOverview />
+  {activePage === "Transactions" && (
+    <h2>Transactions Page</h2>
+  )}
 
-          <SpendingGraph />
+  {activePage === "Analytics" && (
+    <h2>Analytics Page</h2>
+  )}
 
-          <RecentTransactions />
+  {activePage === "Settings" && (
+    <h2>Settings Page</h2>
+  )}
 
-          <SmartTips />
-
-        </div>
+</div>
 
       </main>
     </div>
