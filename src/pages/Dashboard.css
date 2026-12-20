@@ -158,3 +158,9 @@
   background: #f1ecff;
   color: #6d28d9;
 }
+.analytics-heading {
+  color: #2d1b55;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}

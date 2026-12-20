@@ -116,19 +116,19 @@ onUpdateTransaction={handleUpdateTransaction}/>
       <div className="dashboard-content">
 
   {activePage === "Dashboard" && (
-    <>
-      <SummaryCards transactions={transactions} />
-      <ExpenseOverview transactions={transactions} />
-      <SpendingGraph transactions={transactions} />
-      <RecentTransactions
-        transactions={transactions}
-        onDeleteTransaction={handleDeleteTransaction}
-        onEditTransaction={handleEditTransaction}
-        onViewAll={() => setActivePage("Transactions")}
-      />
-      <SmartTips />
-    </>
-  )}
+  <>
+    <SummaryCards transactions={transactions} />
+
+    <RecentTransactions
+      transactions={transactions}
+      onDeleteTransaction={handleDeleteTransaction}
+      onEditTransaction={handleEditTransaction}
+      onViewAll={() => setActivePage("Transactions")}
+    />
+
+    <SmartTips />
+  </>
+)}
 
   {activePage === "Transactions" && (
   <RecentTransactions
@@ -139,8 +139,16 @@ onUpdateTransaction={handleUpdateTransaction}/>
 )}
 
   {activePage === "Analytics" && (
-    <h2>Analytics Page</h2>
-  )}
+  <>
+    <h2 className="analytics-heading">Financial Analytics</h2>
+
+    <SummaryCards transactions={transactions} />
+
+    <ExpenseOverview transactions={transactions} />
+
+    <SpendingGraph transactions={transactions} />
+  </>
+)}
 
   {activePage === "Settings" && (
     <h2>Settings Page</h2>

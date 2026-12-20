@@ -13,7 +13,7 @@ function RecentTransactions({ transactions ,onDeleteTransaction,onEditTransactio
     No transactions yet. Add your first transaction!
   </p>
 ) : (
-  transactions.map((transaction) => (
+  transactions.slice(0,3).map((transaction) => (
     <div className="transaction-item" key={transaction.id}>
       <div>
         <h3>{transaction.title}</h3>
